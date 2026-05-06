@@ -252,7 +252,7 @@
                     <!-- زر عرض جميع المنتجات - يظهر لو عدد المنتجات أكبر من 8 -->
                     <div id="viewAllBtnContainer" class="text-center mt-12" style="display: none;">
                         <a href="./all-products.html" target="_blank" 
-                           class="bg-white border-2 border-teal-600 text-teal-700 px-8 py-3 rounded-full font-black hover:bg-teal-600 hover:text-white transition-all shadow-lg hover:shadow-teal-200/50 flex items-center gap-2 mx-auto">
+                           class="bg-white border-2 border-teal-600 text-teal-700 px-8 py-3 rounded-full font-black hover:bg-teal-600 hover:text-white transition-all shadow-lg hover:shadow-teal-200/50 inline-flex items-center gap-2">
                             <i class="fas fa-th-large"></i>
                             <span id="viewAllBtnText">عرض جميع المنتجات</span>
                             <span id="productCountBadge" class="text-xs font-normal bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full mr-1">0</span>
@@ -380,7 +380,10 @@
             { id: 6, nameAr: "مبيض خاص للأقمشة", nameEn: "Fabric Whitener", descAr: "آمن للألوان، يزيل الاصفرار", descEn: "Safe for colors, removes yellowing", price: 2.5, icon: "fa-tint", color: "indigo" },
             { id: 7, nameAr: "صابون سائل للجسم", nameEn: "Liquid Body Soap", descAr: "مرطب ولطيف، مناسب للبشرة الحساسة", descEn: "Moisturizing & gentle, sensitive skin", price: 2.2, icon: "fa-soap", color: "rose" },
             { id: 8, nameAr: "منظف زجاج لامع", nameEn: "Glass Cleaner", descAr: "تركيبة خالية من الخطوط، لمعان فوري", descEn: "Streak-free formula, instant shine", price: 1.5, icon: "fa-spray-can", color: "sky" },
-            
+            { id: 9, nameAr: "مطهر ومعقم أسطح", nameEn: "Surface Disinfectant", descAr: "يقضي على 99.9% من الجراثيم", descEn: "Kills 99.9% of germs", price: 3.2, icon: "fa-shield-virus", color: "blue" },
+            { id: 10, nameAr: "منعم أقمشة - لافندر", nameEn: "Fabric Softener - Lavender", descAr: "نعومة فائقة ورائحة تدوم طويلاً", descEn: "Super softness and long-lasting scent", price: 2.7, icon: "fa-feather", color: "purple" },
+            { id: 11, nameAr: "صابون يدين كريمي", nameEn: "Creamy Hand Soap", descAr: "غني بالفيتامينات لترطيب اليدين", descEn: "Rich in vitamins for hand hydration", price: 1.8, icon: "fa-hand-holding-droplet", color: "rose" },
+            { id: 12, nameAr: "مذيب دهون قوي", nameEn: "Powerful Degreaser", descAr: "للمطابخ والأفران والأسطح الصعبة", descEn: "For kitchens, ovens, and tough surfaces", price: 2.4, icon: "fa-fire-extinguisher", color: "orange" }
         ];
 
         let cart = JSON.parse(localStorage.getItem('opshine_cart')) || [];
@@ -470,8 +473,8 @@
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
             if (!grid) return;
-            // عرض جميع المنتجات الثمانية في الصفحة الرئيسية
-            grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            // عرض أول 8 منتجات فقط في الصفحة الرئيسية
+            grid.innerHTML = products.slice(0, 8).map(p => createProductCard(p)).join('');
             toggleViewAllButton(); // التحقق من ظهور الزر
         }
 
