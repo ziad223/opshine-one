@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description"
+        content="شركة أوبشين ون للصناعة والتجارة – منذ 2026، رواد صناعة المنظفات في سوريا والشرق الأوسط.">
+    <meta name="keywords" content="أوبشين ون, OpShine One, منظفات, بودرة غسيل, وحدة السلفنة, حمض السلفونيك, SLES">
+    <meta name="author" content="OpShine One">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="OpShine One | أوبشين ون - صناعة المنظفات">
+    <meta property="og:description" content="أكبر وحدة سلفنة في سوريا، منتجات عالية الجودة للبيع بالجملة والتجزئة.">
+    <meta property="og:image" content="./images/banner.jfif">
+    <meta name="theme-color" content="#0f766e">
+    <link rel="icon" type="image/jfif" href="./images/logo-arabic.jfif">
+    <title>أوبشين ون | OpShine One - صناعة المنظفات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #0b5e4f 0%, #14b8a6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .product-card, .cart-item {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+        .buy-now-btn {
+            background: linear-gradient(135deg, #0f766e, #0d9488);
+            transition: all 0.2s;
+        }
+        .buy-now-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(13, 148, 136, 0.3);
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e53e3e;
+            color: white;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+        .cart-page {
+            display: none;
+        }
+        .cart-page.active {
+            display: block;
+        }
+        .main-content.hide {
+            display: none;
+        }
+        .back-to-shop {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .back-to-shop:hover {
+            color: #0f766e;
+        }
+        .quantity-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+        .quantity-btn:hover {
+            background: #cbd5e1;
+        }
+        .remove-item {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .remove-item:hover {
+            color: #e53e3e;
+            transform: scale(1.1);
+        }
+        /* Swiper buttons - تصغير فقط على الموبايل */
+        .swiper-button-next, .swiper-button-prev {
+            color: #0f766e;
+            background: rgba(255,255,255,0.9);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .swiper-button-next:after, .swiper-button-prev:after {
+            font-size: 18px;
+        }
+        .swiper-pagination-bullet-active {
+            background: #0f766e !important;
+        }
+        .logo-fixed {
+            height: 55px;
+            width: auto;
+        }
+        @media (max-width: 640px) {
+            .swiper-button-next, .swiper-button-prev {
+                width: 30px !important;
+                height: 30px !important;
+            }
+            .swiper-button-next:after, .swiper-button-prev:after {
+                font-size: 12px !important;
+            }
+            .logo-fixed { height: 45px; }
+            .quantity-btn { width: 32px; height: 32px; }
+        }
+        @media (min-width: 641px) {
+            .swiper-button-next, .swiper-button-prev {
+                width: 44px;
+                height: 44px;
+            }
+            .swiper-button-next:after, .swiper-button-prev:after {
+                font-size: 18px;
+            }
+        }
+        .nav-link {
+            position: relative;
+            color: #4b5563;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .nav-link:hover { color: #0f766e; }
+        .nav-link.active { color: #0f766e; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #0f766e;
+            transition: width 0.3s ease;
+        }
+        .nav-link.active::after { width: 100%; }
+        .product-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .product-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <div id="app">
+        <!-- Header -->
+        <div class="bg-white shadow-md sticky top-0 z-40 border-b border-teal-100">
+            <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="showHome();">
+                    <img id="mainLogo" src="./images/logo-arabic.jfif" alt="OpShine One Logo" class="logo-fixed object-contain">
+                    <span id="companyTagline" class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded-full hidden sm:inline-block border border-teal-200">⭐ 2026</span>
+                </div>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a onclick="scrollToSection('home')" class="nav-link active" id="nav-home">الرئيسية</a>
+                    <a onclick="scrollToSection('products')" class="nav-link" id="nav-products">منتجاتنا</a>
+                    <a onclick="scrollToSection('divisions')" class="nav-link" id="nav-divisions">الأقسام</a>
+                    <a onclick="scrollToSection('gallery')" class="nav-link" id="nav-gallery">المعرض</a>
+                    <a onclick="scrollToSection('contact')" class="nav-link" id="nav-contact">اتصل بنا</a>
+                </nav>
+
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <div class="relative cursor-pointer" id="cartIcon">
+                        <i class="fas fa-shopping-cart text-2xl text-teal-700 hover:text-teal-500 transition"></i>
+                        <span id="cartCount" class="cart-badge hidden">0</span>
+                    </div>
+                    <div class="flex gap-1 sm:gap-2 bg-gray-100 p-1 rounded-full">
+                        <button id="switchArabic" class="lang-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-teal-600 text-white">العربية</button>
+                        <button id="switchEnglish" class="lang-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-gray-700">English</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="main-content">
+            <!-- Hero Swiper Slider -->
+            <section id="home" class="py-6 sm:py-8 bg-gradient-to-br from-teal-50 to-cyan-50">
+                <div class="container mx-auto px-4">
+                    <div class="swiper productSwiper rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border-2 sm:border-4 border-white">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide"><img src="./images/option-1.jfif" class="w-full h-[250px] sm:h-[400px] md:h-[500px] object-contain" alt="منتج"></div>
+                            <div class="swiper-slide"><img src="./images/option-2.jfif" class="w-full h-[250px] sm:h-[400px] md:h-[500px] object-contain" alt="منتج"></div>
+                            <div class="swiper-slide"><img src="./images/option-3.jfif" class="w-full h-[250px] sm:h-[400px] md:h-[500px] object-contain" alt="منتج"></div>
+                            <div class="swiper-slide"><img src="./images/option-4.jfif" class="w-full h-[250px] sm:h-[400px] md:h-[500px] object-contain" alt="منتج"></div>
+                            <div class="swiper-slide"><img src="./images/option-5.jfif" class="w-full h-[250px] sm:h-[400px] md:h-[500px] object-contain" alt="منتج"></div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                    <div class="text-center mt-6 sm:mt-8">
+                        <h2 id="heroTitle" class="text-3xl sm:text-4xl md:text-6xl font-black gradient-text">أوبشين ون · OpShine One</h2>
+                        <p id="heroDesc" class="text-gray-700 mt-2 text-base sm:text-xl">منذ 2026 .. منظفات متكاملة بتقنيات عالمية</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section - عرض جميع المنتجات (8) -->
+            <section id="products" class="py-12 sm:py-16 bg-gradient-to-r from-white to-teal-50/30">
+                <div class="container mx-auto px-4 sm:px-6">
+                    <div class="text-center mb-8 sm:mb-10">
+                        <span id="productsBadge" class="text-amber-600 bg-amber-100 px-4 py-1.5 rounded-full text-sm font-bold">🛒 منتجاتنا</span>
+                        <h2 id="productsTitle" class="text-2xl sm:text-3xl md:text-4xl font-black mt-3">تشكيلة استثنائية من المنظفات</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="productsGrid"></div>
+
+                    <!-- زر عرض جميع المنتجات - يظهر لو عدد المنتجات أكبر من 8 -->
+                    <div id="viewAllBtnContainer" class="text-center mt-12" style="display: none;">
+                        <a href="./all-products.html" target="_blank" 
+                           class="bg-white border-2 border-teal-600 text-teal-700 px-8 py-3 rounded-full font-black hover:bg-teal-600 hover:text-white transition-all shadow-lg hover:shadow-teal-200/50 flex items-center gap-2 mx-auto">
+                            <i class="fas fa-th-large"></i>
+                            <span id="viewAllBtnText">عرض جميع المنتجات</span>
+                            <span id="productCountBadge" class="text-xs font-normal bg-teal-100 text-teal-800 px-2 py-0.5 rounded-full mr-1">0</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Production Divisions -->
+            <section id="divisions" class="py-12 sm:py-16 bg-gray-50">
+                <div class="container mx-auto px-4 sm:px-6 text-center">
+                    <span id="prodBadge" class="text-teal-600 bg-teal-100 px-4 py-1.5 rounded-full text-sm font-bold">🏭 أقسام الإنتاج</span>
+                    <h2 id="prodTitle" class="text-2xl sm:text-3xl font-bold mt-4">4 أقسام صناعية متطورة</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 text-right">
+                        <div class="bg-white rounded-2xl p-5 shadow-lg border-r-4 border-teal-500"><i class="fas fa-industry text-3xl text-teal-600 mb-2"></i><h3 id="prod1Title" class="font-black text-lg">قسم إنتاج البودرة</h3><p id="prod1Desc" class="text-gray-600 text-sm">طاقة 8000 طن/سنوياً، تقنيات PLC متكاملة</p></div>
+                        <div class="bg-white rounded-2xl p-5 shadow-lg border-r-4 border-cyan-500"><i class="fas fa-tint text-3xl text-cyan-600 mb-2"></i><h3 id="prod2Title" class="font-black text-lg">قسم السوائل والجل</h3><p id="prod2Desc" class="text-gray-600 text-sm">سوائل جلي، جل أخضر، خلاطات عالية القص</p></div>
+                        <div class="bg-white rounded-2xl p-5 shadow-lg border-r-4 border-emerald-500 md:col-span-2"><i class="fas fa-flask text-3xl text-emerald-600 mb-2"></i><h3 id="prod3Title" class="font-black text-lg">⭐ وحدة السلفنة</h3><p id="prod3Desc" class="text-gray-600 text-sm">حمض السلفونيك - SLES 70%، طاقة 20,000 طن/سنوياً</p></div>
+                        <div class="bg-white rounded-2xl p-5 shadow-lg border-r-4 border-indigo-500 md:col-span-2"><i class="fas fa-tower-broadcast text-3xl text-indigo-600 mb-2"></i><h3 id="prod4Title" class="font-black text-lg">برج بودرة الغسيل العملاق</h3><p id="prod4Desc" class="text-gray-600 text-sm">أطول برج في سوريا (38 متر)، قدرة 12 طن/ساعة</p></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Banner -->
+            <section class="container mx-auto px-4 my-8"><div class="relative rounded-2xl overflow-hidden shadow-2xl"><img src="./images/banner.jfif" class="w-full object-cover brightness-90" alt="Banner"></div></section>
+
+            <!-- Gallery -->
+            <section id="gallery" class="py-12 sm:py-16 bg-white">
+                <div class="container mx-auto px-4 text-center">
+                    <span id="galleryBadge" class="text-amber-600 bg-amber-100 px-4 py-1.5 rounded-full text-sm">📸 معرض الجودة</span>
+                    <h2 id="galleryTitle" class="text-2xl sm:text-3xl font-bold mt-4">أعمال التصنيع والنظافة</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 sm:mt-8">
+                        <img src="./images/result-1.jfif" class="rounded-xl shadow hover:scale-105 transition"><img src="./images/result-2.jfif" class="rounded-xl shadow hover:scale-105 transition">
+                        <img src="./images/result-3.jfif" class="rounded-xl shadow hover:scale-105 transition"><img src="./images/result-4.jfif" class="rounded-xl shadow hover:scale-105 transition">
+                        <img src="./images/result-5.jfif" class="rounded-xl shadow hover:scale-105 transition"><img src="./images/result-6.jfif" class="rounded-xl shadow hover:scale-105 transition">
+                        <img src="./images/result-7.jfif" class="rounded-xl shadow hover:scale-105 transition"><img src="./images/result-8.jfif" class="rounded-xl shadow hover:scale-105 transition">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-12 sm:py-16 bg-gradient-to-br from-slate-50 to-teal-50/60">
+                <div class="container mx-auto px-4 text-center">
+                    <span id="testiBadge" class="text-purple-700 bg-purple-100 px-4 py-1.5 rounded-full text-sm font-bold">⭐ آراء عملائنا</span>
+                    <h2 id="testiTitle" class="text-2xl sm:text-3xl font-black mt-4">ثقة تمتد لشركاء النجاح</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg"><i class="fas fa-quote-right text-teal-300 text-2xl mb-3"></i><p id="testi1Text" class="italic text-gray-600">"وحدة السلفنة أنقذت سلسلة التوريد لدينا. جودة تفوق المستورد."</p><h4 id="testi1Name" class="font-bold text-teal-800 mt-3">رئيس غرفة الصناعة</h4></div>
+                        <div class="bg-white p-6 rounded-2xl shadow-lg"><i class="fas fa-quote-right text-teal-300 text-2xl mb-3"></i><p id="testi2Text" class="italic text-gray-600">"برج البودرة العملاق أعطانا أعلى إنتاجية ورائحة مميزة تدوم."</p><h4 id="testi2Name" class="font-bold text-teal-800 mt-3">مديرة مشتريات</h4></div>
+                        <div class="bg-white p-6 rounded-2xl shadow-lg"><i class="fas fa-quote-right text-teal-300 text-2xl mb-3"></i><p id="testi3Text" class="italic text-gray-600">"من أفضل المصادر المحلية لـ SLES والجل الأخضر. دعم مذهل."</p><h4 id="testi3Name" class="font-bold text-teal-800 mt-3">مدير مصنع منظفات</h4></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="py-12 sm:py-16 bg-gradient-to-r from-teal-800 to-teal-900 text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10"><i class="fas fa-chart-line text-9xl absolute top-10 left-10"></i><i class="fas fa-chart-simple text-8xl absolute bottom-10 right-10"></i></div>
+                <div class="container mx-auto px-4 text-center relative z-10">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="stat-card rounded-2xl p-6 text-center">
+                            <div class="text-4xl sm:text-5xl font-black mb-2">2026</div>
+                            <p id="stat1" class="text-teal-100 font-semibold text-sm sm:text-base">عام الإنتاج الفعلي</p>
+                        </div>
+                        <div class="stat-card rounded-2xl p-6 text-center">
+                            <div class="text-4xl sm:text-5xl font-black mb-2">+35K</div>
+                            <p id="stat2" class="text-teal-100 font-semibold text-sm sm:text-base">طن سنوياً</p>
+                        </div>
+                        <div class="stat-card rounded-2xl p-6 text-center">
+                            <div class="text-4xl sm:text-5xl font-black mb-2">4</div>
+                            <p id="stat3" class="text-teal-100 font-semibold text-sm sm:text-base">أقسام إنتاجية</p>
+                        </div>
+                        <div class="stat-card rounded-2xl p-6 text-center">
+                            <div class="text-4xl sm:text-5xl font-black mb-2">38<span class="text-xl">m</span></div>
+                            <p id="stat4" class="text-teal-100 font-semibold text-sm sm:text-base">أطول برج بودرة</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact & CTA -->
+            <section id="contact" class="py-12 sm:py-16 bg-gray-900 text-white">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 id="ctaTitle" class="text-2xl sm:text-3xl font-bold">تواصل مع قسم المبيعات</h2>
+                    <p id="ctaDesc" class="mt-3 text-sm">نرحب بشراكات التوزيع والطلب المباشر</p>
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6"><button id="ctaBtn1" class="bg-teal-600 px-6 py-2 rounded-full hover:bg-teal-500 transition">📞 عرض سعر</button><button id="ctaBtn2" class="bg-white text-gray-900 px-6 py-2 rounded-full hover:bg-gray-100 transition">📧 طلب كتالوج</button></div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-gray-800 text-gray-300 py-6">
+                <div class="container mx-auto px-4 text-center"><img id="footerLogo" src="./images/logo-arabic.jfif" class="h-8 sm:h-10 mx-auto mb-3"><p id="footerText" class="text-xs sm:text-sm">أوبشين ون للصناعة والتجارة - نقاء يظهر من الداخل</p><p id="copyright" class="text-xs mt-2">© 2026 جميع الحقوق محفوظة</p></div>
+            </footer>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cartPage" class="cart-page">
+            <div class="container mx-auto px-4 py-5 sm:py-8">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 mb-6">
+                    <button id="backToShop" class="back-to-shop bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-full font-semibold flex items-center gap-2 order-2 sm:order-1"><i class="fas fa-arrow-right"></i> <span id="continueShopping">متابعة التسوق</span></button>
+                    <h1 class="text-2xl sm:text-3xl font-black text-gray-800 order-1 sm:order-2"><i class="fas fa-shopping-cart text-teal-600 ml-2"></i> <span id="cartTitle">سلة المشتريات</span></h1>
+                </div>
+                <div id="cartItemsList" class="bg-white rounded-2xl shadow-lg overflow-hidden mb-6"></div>
+                <div id="emptyCartMessage" class="text-center py-12 sm:py-16 bg-gray-50 rounded-2xl hidden"><i class="fas fa-shopping-cart text-5xl text-gray-300 mb-4"></i><p class="text-gray-500">سلة المشتريات فارغة</p><button class="back-to-shop-empty bg-teal-600 text-white px-5 py-2 rounded-full mt-4">تسوق الآن</button></div>
+                <div id="cartSummary" class="bg-gray-50 rounded-2xl p-4 sm:p-6 hidden"><div class="flex justify-between items-center text-lg font-bold mb-3"><span>المجموع</span><span id="cartTotal" class="text-teal-700">0 $</span></div><div class="text-xs text-gray-400 mb-4">الشحن والتوصيل يُحتسب عند إتمام الطلب</div><button id="checkoutBtn" class="w-full bg-teal-600 text-white py-3 rounded-full font-bold hover:bg-teal-700 transition">إتمام الطلب</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notificationModal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center opacity-0 invisible transition-all duration-300">
+        <div class="bg-white rounded-2xl p-6 text-center max-w-sm w-full mx-4 transform scale-95 transition-all duration-300">
+            <i class="fas fa-check-circle text-5xl text-teal-600 mb-3"></i>
+            <h3 id="notifTitle" class="text-xl font-bold mb-2">تمت الإضافة</h3>
+            <p id="notifMsg">تم إضافة المنتج إلى السلة</p>
+            <button id="closeNotif" class="mt-4 bg-teal-600 text-white px-6 py-2 rounded-full">متابعة التسوق</button>
+        </div>
+    </div>
+
+    <script>
+        // ========== بيانات المنتجات (8 منتجات كاملة) ==========
+        const products = [
+            { id: 1, nameAr: "بودرة غسيل فائقة التركيز", nameEn: "Premium Laundry Powder", descAr: "إزالة البقع العنيدة، معطرات تدوم 72 ساعة", descEn: "Removes tough stains, long-lasting fragrance", price: 3.5, icon: "fa-box-open", color: "teal" },
+            { id: 2, nameAr: "جل أخضر – معقم ومنظف شامل", nameEn: "Green Gel Disinfectant", descAr: "للمطابخ والحمامات، مضاد للبكتيريا 99%", descEn: "For kitchens & bathrooms, antibacterial", price: 2.8, icon: "fa-hand-sparkles", color: "emerald" },
+            { id: 3, nameAr: "حمض السلفونيك - LABSA 96%", nameEn: "Sulfonic Acid LABSA 96%", descAr: "مادة أولية لصناعة المنظفات، براميل 220كغ", descEn: "Raw material for detergents, 220kg drums", price: 1250, icon: "fa-droplet", color: "blue", isUnit: true, unit: "/ طن" },
+            { id: 4, nameAr: "سائل جلي مركز", nameEn: "Concentrated Dish Soap", descAr: "قوي على الدهون، لطيف على اليدين", descEn: "Strong on grease, gentle on hands", price: 1.2, icon: "fa-pump-soap", color: "cyan" },
+            { id: 5, nameAr: "معطر جو - انتعاش يدوم", nameEn: "Air Freshener", descAr: "روائح طبيعية، لافندر وليمون", descEn: "Natural fragrances, lavender & lemon", price: 1.8, icon: "fa-wind", color: "purple" },
+            { id: 6, nameAr: "مبيض خاص للأقمشة", nameEn: "Fabric Whitener", descAr: "آمن للألوان، يزيل الاصفرار", descEn: "Safe for colors, removes yellowing", price: 2.5, icon: "fa-tint", color: "indigo" },
+            { id: 7, nameAr: "صابون سائل للجسم", nameEn: "Liquid Body Soap", descAr: "مرطب ولطيف، مناسب للبشرة الحساسة", descEn: "Moisturizing & gentle, sensitive skin", price: 2.2, icon: "fa-soap", color: "rose" },
+            { id: 8, nameAr: "منظف زجاج لامع", nameEn: "Glass Cleaner", descAr: "تركيبة خالية من الخطوط، لمعان فوري", descEn: "Streak-free formula, instant shine", price: 1.5, icon: "fa-spray-can", color: "sky" },
+            
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('opshine_cart')) || [];
+        let currentLang = localStorage.getItem('opshine_lang') || 'ar';
+        let productSlider = null;
+
+        // ========== التحكم في ظهور زر "عرض جميع المنتجات" ==========
+        function toggleViewAllButton() {
+            const btnContainer = document.getElementById('viewAllBtnContainer');
+            if (btnContainer) {
+                if (products.length > 8) {
+                    btnContainer.style.display = 'block';
+                    const countBadge = document.getElementById('productCountBadge');
+                    if (countBadge) countBadge.innerText = products.length;
+                } else {
+                    btnContainer.style.display = 'none';
+                }
+            }
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCount = document.getElementById('cartCount');
+            if (totalItems > 0) { cartCount.classList.remove('hidden'); cartCount.innerText = totalItems; }
+            else { cartCount.classList.add('hidden'); }
+            localStorage.setItem('opshine_cart', JSON.stringify(cart));
+            if (document.getElementById('cartPage').classList.contains('active')) renderCartPage();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.quantity++;
+            else cart.push({ id: product.id, quantity: 1, price: product.price, nameAr: product.nameAr, nameEn: product.nameEn });
+            updateCartUI();
+            showNotification(currentLang === 'ar' ? "تمت الإضافة" : "Added", currentLang === 'ar' ? `تم إضافة ${product.nameAr} إلى السلة` : `${product.nameEn} added to cart`);
+        }
+
+        function showNotification(title, msg) { 
+            document.getElementById('notifTitle').innerText = title; 
+            document.getElementById('notifMsg').innerText = msg; 
+            const modal = document.getElementById('notificationModal');
+            modal.classList.remove('opacity-0', 'invisible');
+            modal.classList.add('opacity-100', 'visible');
+        }
+        
+        document.getElementById('closeNotif')?.addEventListener('click', () => {
+            const modal = document.getElementById('notificationModal');
+            modal.classList.add('opacity-0', 'invisible');
+            modal.classList.remove('opacity-100', 'visible');
+        });
+        document.getElementById('notificationModal')?.addEventListener('click', (e) => { 
+            if (e.target === document.getElementById('notificationModal')) {
+                const modal = document.getElementById('notificationModal');
+                modal.classList.add('opacity-0', 'invisible');
+                modal.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        function createProductCard(p) {
+            return `
+                <div class="product-card bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-100 h-full">
+                    <div class="h-48 sm:h-56 overflow-hidden bg-${p.color}-50 flex items-center justify-center">
+                        <i class="fas ${p.icon} text-5xl sm:text-7xl text-${p.color}-600"></i>
+                    </div>
+                    <div class="p-4 flex flex-col flex-grow text-center">
+                        <div class="product-content flex-grow">
+                            <h3 class="text-lg sm:text-xl font-black text-gray-800">${currentLang === 'ar' ? p.nameAr : p.nameEn}</h3>
+                            <p class="text-gray-500 text-xs sm:text-sm mt-2">${currentLang === 'ar' ? p.descAr : p.descEn}</p>
+                            <div class="flex justify-center gap-1 text-yellow-400 my-3">
+                                <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star-half-alt text-xs"></i>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-gray-50">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-teal-700 font-black text-base sm:text-xl">${p.price} ${p.isUnit ? (p.unit || '') : '$'}</span>
+                                <button onclick="addToCart(${p.id})" class="buy-now-btn text-white px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-md">
+                                    <i class="fas fa-shopping-cart ml-1"></i> ${currentLang === 'ar' ? 'اطلب الآن' : 'Order Now'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            if (!grid) return;
+            // عرض جميع المنتجات الثمانية في الصفحة الرئيسية
+            grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            toggleViewAllButton(); // التحقق من ظهور الزر
+        }
+
+        function renderCartPage() {
+            const container = document.getElementById('cartItemsList');
+            const emptyDiv = document.getElementById('emptyCartMessage');
+            const summaryDiv = document.getElementById('cartSummary');
+            if (cart.length === 0) { emptyDiv.classList.remove('hidden'); container.innerHTML = ''; summaryDiv.classList.add('hidden'); return; }
+            emptyDiv.classList.add('hidden'); summaryDiv.classList.remove('hidden');
+            container.innerHTML = cart.map(item => {
+                const prod = products.find(p => p.id === item.id);
+                const itemTotal = item.price * item.quantity;
+                return `<div class="cart-item p-4 border-b border-gray-100"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div class="flex items-center gap-3"><div class="w-10 h-10 sm:w-12 sm:h-12 bg-${prod?.color || 'teal'}-50 rounded-xl flex items-center justify-center"><i class="fas ${prod?.icon || 'fa-box'} text-xl text-${prod?.color || 'teal'}-600"></i></div><div><h3 class="font-bold text-gray-800">${currentLang === 'ar' ? item.nameAr : item.nameEn}</h3><p class="text-xs text-gray-500">${item.price} $</p></div></div><div class="flex items-center justify-between sm:justify-end gap-4"><div class="flex items-center gap-2"><span class="quantity-btn w-8 h-8 text-sm" data-id="${item.id}" data-delta="-1">-</span><span class="w-8 text-center font-bold">${item.quantity}</span><span class="quantity-btn w-8 h-8 text-sm" data-id="${item.id}" data-delta="1">+</span></div><div class="w-20 text-center font-bold text-teal-700">${itemTotal.toFixed(2)} $</div><div class="remove-item text-gray-400 hover:text-red-500" data-id="${item.id}"><i class="fas fa-trash-alt"></i></div></div></div></div>`;
+            }).join('');
+            const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+            document.getElementById('cartTotal').innerHTML = total.toFixed(2) + ' $';
+            document.querySelectorAll('.quantity-btn').forEach(btn => btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); const delta = parseInt(btn.dataset.delta); const idx = cart.findIndex(i => i.id === id); if (idx !== -1) { cart[idx].quantity += delta; if (cart[idx].quantity <= 0) cart.splice(idx, 1); updateCartUI(); renderCartPage(); } }));
+            document.querySelectorAll('.remove-item').forEach(btn => btn.addEventListener('click', () => { const id = parseInt(btn.dataset.id); cart = cart.filter(i => i.id !== id); updateCartUI(); renderCartPage(); }));
+        }
+
+        function scrollToSection(id) { const element = document.getElementById(id); if(element) { const offset = 80; window.scrollTo({ top: element.offsetTop - offset, behavior: "smooth" }); setActiveLink(`nav-${id}`); } }
+        function setActiveLink(id) { document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active')); const activeLink = document.getElementById(id); if(activeLink) activeLink.classList.add('active'); }
+
+        window.addEventListener('scroll', () => { const sections = ['home', 'products', 'divisions', 'gallery', 'contact']; let current = ''; sections.forEach(section => { const element = document.getElementById(section); if(element && window.pageYOffset >= element.offsetTop - 100) current = section; }); if(current) setActiveLink(`nav-${current}`); });
+
+        const mainContent = document.getElementById('mainContent'); const cartPageDiv = document.getElementById('cartPage');
+        function showCart() { mainContent.classList.add('hide'); cartPageDiv.classList.add('active'); window.scrollTo(0,0); renderCartPage(); }
+        function showHome() { mainContent.classList.remove('hide'); cartPageDiv.classList.remove('active'); window.scrollTo(0,0); if(productSlider) productSlider.update(); }
+        document.getElementById('cartIcon')?.addEventListener('click', showCart);
+        document.getElementById('backToShop')?.addEventListener('click', showHome);
+        document.querySelector('.back-to-shop-empty')?.addEventListener('click', showHome);
+        document.getElementById('checkoutBtn')?.addEventListener('click', () => { alert(currentLang === 'ar' ? 'شكراً لطلبك! سيتم التواصل معك قريباً.' : 'Thank you! We will contact you soon.'); cart = []; updateCartUI(); renderCartPage(); if(cartPageDiv.classList.contains('active')) showHome(); });
+
+        function initSwiper() { if(productSlider) productSlider.destroy(); productSlider = new Swiper('.productSwiper', { loop: true, autoplay: { delay: 4000 }, pagination: { el: '.swiper-pagination', clickable: true }, navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' } }); }
+
+        const translations = {
+            ar: { navHome: "الرئيسية", navProducts: "منتجاتنا", navDivisions: "الأقسام", navGallery: "المعرض", navContact: "اتصل بنا", viewAllBtn: "عرض جميع المنتجات", heroTitle: "أوبشين ون · OpShine One", heroDesc: "منذ 2026 .. منظفات متكاملة بتقنيات عالمية", productsBadge: "🛒 منتجاتنا", productsTitle: "تشكيلة استثنائية من المنظفات", prodBadge: "🏭 أقسام الإنتاج", prodTitle: "4 أقسام صناعية متطورة", prod1Title: "قسم إنتاج البودرة", prod1Desc: "طاقة 8000 طن/سنوياً، تقنيات PLC متكاملة", prod2Title: "قسم السوائل والجل", prod2Desc: "سوائل جلي، جل أخضر، خلاطات عالية القص", prod3Title: "⭐ وحدة السلفنة", prod3Desc: "حمض السلفونيك - SLES 70%، طاقة 20,000 طن/سنوياً", prod4Title: "برج بودرة الغسيل العملاق", prod4Desc: "أطول برج في سوريا (38 متر)، قدرة 12 طن/ساعة", galleryBadge: "📸 معرض الجودة", galleryTitle: "أعمال التصنيع والنظافة", testiBadge: "⭐ آراء عملائنا", testiTitle: "ثقة تمتد لشركاء النجاح", testi1Text: '"وحدة السلفنة أنقذت سلسلة التوريد لدينا. جودة تفوق المستورد."', testi1Name: "رئيس غرفة الصناعة", testi2Text: '"برج البودرة العملاق أعطانا أعلى إنتاجية ورائحة مميزة تدوم."', testi2Name: "مديرة مشتريات", testi3Text: '"من أفضل المصادر المحلية لـ SLES والجل الأخضر. دعم مذهل."', testi3Name: "مدير مصنع منظفات", stat1: "عام الإنتاج الفعلي", stat2: "طن سنوياً", stat3: "أقسام إنتاجية", stat4: "أطول برج بودرة", ctaTitle: "تواصل مع قسم المبيعات", ctaDesc: "نرحب بشراكات التوزيع والطلب المباشر", ctaBtn1: "📞 عرض سعر", ctaBtn2: "📧 طلب كتالوج", footerText: "أوبشين ون للصناعة والتجارة - نقاء يظهر من الداخل", copyright: "© 2026 جميع الحقوق محفوظة", continueShopping: "متابعة التسوق", cartTitle: "سلة المشتريات" },
+            en: { navHome: "Home", navProducts: "Products", navDivisions: "Divisions", navGallery: "Gallery", navContact: "Contact", viewAllBtn: "View All Products", heroTitle: "OpShine One · أوبشين ون", heroDesc: "Since 2026 .. Integrated detergents with global tech", productsBadge: "🛒 Our Products", productsTitle: "Exceptional Detergent Range", prodBadge: "🏭 Production Divisions", prodTitle: "4 Advanced Industrial Divisions", prod1Title: "Powder Production", prod1Desc: "8,000 tons/year, PLC integrated", prod2Title: "Liquids & Gels", prod2Desc: "Dish soap, green gel, high-shear mixers", prod3Title: "⭐ Sulfonation Unit", prod3Desc: "Sulfonic Acid - SLES 70%, 20,000 tons/year", prod4Title: "Giant Laundry Powder Tower", prod4Desc: "Tallest in Syria (38m), 12 tons/hour", galleryBadge: "📸 Quality Gallery", galleryTitle: "Manufacturing & Results", testiBadge: "⭐ Client Reviews", testiTitle: "Partners' Trust", testi1Text: '"Sulfonation unit saved our supply chain. Top quality."', testi1Name: "Industry Chamber Pres.", testi2Text: '"The powder tower gave high output and lasting fragrance."', testi2Name: "Procurement Director", testi3Text: '"Best local source for SLES & green gel. Great support."', testi3Name: "Factory Manager", stat1: "Production Year", stat2: "Tons/Year", stat3: "Divisions", stat4: "Tallest Tower", ctaTitle: "Contact Sales", ctaDesc: "Partnerships & direct orders welcome", ctaBtn1: "📞 Get Quote", ctaBtn2: "📧 Request Catalog", footerText: "OpShine One - Purity from within", copyright: "© 2026 All rights reserved", continueShopping: "Continue Shopping", cartTitle: "Shopping Cart" }
+        };
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('opshine_lang', lang);
+            const t = translations[lang];
+            document.getElementById('heroTitle').innerHTML = t.heroTitle;
+            document.getElementById('heroDesc').innerHTML = t.heroDesc;
+            document.getElementById('productsBadge').innerHTML = t.productsBadge;
+            document.getElementById('productsTitle').innerHTML = t.productsTitle;
+            document.getElementById('prodBadge').innerHTML = t.prodBadge;
+            document.getElementById('prodTitle').innerHTML = t.prodTitle;
+            document.getElementById('prod1Title').innerHTML = t.prod1Title;
+            document.getElementById('prod1Desc').innerHTML = t.prod1Desc;
+            document.getElementById('prod2Title').innerHTML = t.prod2Title;
+            document.getElementById('prod2Desc').innerHTML = t.prod2Desc;
+            document.getElementById('prod3Title').innerHTML = t.prod3Title;
+            document.getElementById('prod3Desc').innerHTML = t.prod3Desc;
+            document.getElementById('prod4Title').innerHTML = t.prod4Title;
+            document.getElementById('prod4Desc').innerHTML = t.prod4Desc;
+            document.getElementById('galleryBadge').innerHTML = t.galleryBadge;
+            document.getElementById('galleryTitle').innerHTML = t.galleryTitle;
+            document.getElementById('testiBadge').innerHTML = t.testiBadge;
+            document.getElementById('testiTitle').innerHTML = t.testiTitle;
+            document.getElementById('testi1Text').innerHTML = t.testi1Text;
+            document.getElementById('testi1Name').innerHTML = t.testi1Name;
+            document.getElementById('testi2Text').innerHTML = t.testi2Text;
+            document.getElementById('testi2Name').innerHTML = t.testi2Name;
+            document.getElementById('testi3Text').innerHTML = t.testi3Text;
+            document.getElementById('testi3Name').innerHTML = t.testi3Name;
+            document.getElementById('stat1').innerHTML = t.stat1;
+            document.getElementById('stat2').innerHTML = t.stat2;
+            document.getElementById('stat3').innerHTML = t.stat3;
+            document.getElementById('stat4').innerHTML = t.stat4;
+            document.getElementById('ctaTitle').innerHTML = t.ctaTitle;
+            document.getElementById('ctaDesc').innerHTML = t.ctaDesc;
+            document.getElementById('ctaBtn1').innerHTML = t.ctaBtn1;
+            document.getElementById('ctaBtn2').innerHTML = t.ctaBtn2;
+            document.getElementById('footerText').innerHTML = t.footerText;
+            document.getElementById('copyright').innerHTML = t.copyright;
+            document.getElementById('continueShopping').innerHTML = t.continueShopping;
+            document.getElementById('cartTitle').innerHTML = t.cartTitle;
+            document.getElementById('nav-home').innerHTML = t.navHome;
+            document.getElementById('nav-products').innerHTML = t.navProducts;
+            document.getElementById('nav-divisions').innerHTML = t.navDivisions;
+            document.getElementById('nav-gallery').innerHTML = t.navGallery;
+            document.getElementById('nav-contact').innerHTML = t.navContact;
+            document.getElementById('viewAllBtnText').innerHTML = t.viewAllBtn;
+
+            document.querySelectorAll('#mainLogo, #footerLogo').forEach(logo => { logo.src = lang === 'ar' ? './images/logo-arabic.jfif' : './images/logo-english.jfif'; });
+            document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            document.body.style.direction = lang === 'ar' ? 'rtl' : 'ltr';
+
+            const arabicBtn = document.getElementById('switchArabic'), englishBtn = document.getElementById('switchEnglish');
+            if (lang === 'ar') { arabicBtn.classList.add('bg-teal-600', 'text-white'); arabicBtn.classList.remove('bg-white'); englishBtn.classList.add('bg-white', 'text-gray-700'); englishBtn.classList.remove('bg-teal-600', 'text-white'); }
+            else { englishBtn.classList.add('bg-teal-600', 'text-white'); englishBtn.classList.remove('bg-white'); arabicBtn.classList.add('bg-white', 'text-gray-700'); arabicBtn.classList.remove('bg-teal-600', 'text-white'); }
+            renderProducts();
+        }
+
+        document.getElementById('switchArabic').onclick = () => updateLanguage('ar');
+        document.getElementById('switchEnglish').onclick = () => updateLanguage('en');
+        window.addEventListener('DOMContentLoaded', () => { initSwiper(); renderProducts(); updateLanguage(currentLang); updateCartUI(); });
+    </script>
+</body>
+
+</html>
